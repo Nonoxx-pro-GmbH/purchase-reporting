@@ -15,7 +15,7 @@
         "base_comment_template",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/purchase_order_view.xml",
         "views/base_comment_template_view.xml",
         "views/report_purchaseorder.xml",
