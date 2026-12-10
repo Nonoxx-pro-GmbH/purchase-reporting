@@ -13,7 +13,11 @@
                 t-foreach="o.comment_template_ids.filtered(lambda x: x.position == 'before_lines')"
                 t-as="comment_template_top"
             >
-                <div t-out="comment_template_top.text" />
+                <!-- UPD Migration 20.0, 10.12.2026: Text ueber render_comment
+                     ausgeben statt roh ueber .text, damit Platzhalter (Anrede,
+                     Datum, Felder) wie bei Verkauf, Rechnung und Lager
+                     ausgewertet werden. -->
+                <div t-out="o.render_comment(comment_template_top)" />
             </t>
         </div>
         <!-- UPD Migration 20.0, 10.12.2026: Der Anker war das Zahlungsziel
@@ -26,7 +30,7 @@
                 t-foreach="o.comment_template_ids.filtered(lambda x: x.position == 'after_lines')"
                 t-as="comment_template_bottom"
             >
-                <div t-out="comment_template_bottom.text" />
+                <div t-out="o.render_comment(comment_template_bottom)" />
             </t>
         </p>
     </template>
