@@ -8,14 +8,18 @@
         id="report_purchasequotation_document_comments"
         inherit_id="purchase.report_purchasequotation_document"
     >
-        <t t-set="layout_document_title" position="after">
+        <!-- UPD Migration 20.0, 10.12.2026: Der Anker war t-set="layout_document_title".
+             Das steht vor dem Aufruf von web.external_layout, der Vortext lag damit
+             ausserhalb des Seiteninhalts und fehlte im PDF. Er haengt jetzt hinter
+             div#informations innerhalb der Seite, wie im Bestellbericht. -->
+        <div id="informations" position="after">
             <t
                 t-foreach="o.comment_template_ids.filtered(lambda x: x.position == 'before_lines')"
                 t-as="comment_template_top"
             >
                 <div t-out="comment_template_top.text" />
             </t>
-        </t>
+        </div>
         <!-- UPD Migration 19.0, 01.08.2026: Das Feld notes auf purchase.order
              heisst in Odoo 19 note. Der Anker im Angebotsbericht wurde
              entsprechend nachgezogen. -->

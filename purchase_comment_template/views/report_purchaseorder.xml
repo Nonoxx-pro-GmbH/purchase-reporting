@@ -16,13 +16,18 @@
                 <div t-out="comment_template_top.text" />
             </t>
         </div>
-        <span t-field="o.payment_term_id" position="after">
+        <!-- UPD Migration 20.0, 10.12.2026: Der Anker war das Zahlungsziel
+             (span t-field="o.payment_term_id"). Das steht im Kern innerhalb von
+             t-if="o.payment_term_id", der Nachtext fehlte damit bei Bestellungen
+             ohne Zahlungsziel. Er haengt jetzt hinter der Notiz, die immer
+             ausgegeben wird, wie im Angebotsanfrage-Bericht. -->
+        <p t-field="o.note" position="after">
             <t
                 t-foreach="o.comment_template_ids.filtered(lambda x: x.position == 'after_lines')"
                 t-as="comment_template_bottom"
             >
                 <div t-out="comment_template_bottom.text" />
             </t>
-        </span>
+        </p>
     </template>
 </odoo>
